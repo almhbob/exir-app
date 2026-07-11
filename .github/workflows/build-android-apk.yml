@@ -1,5 +1,7 @@
 name: Build Android APK
 
+# Re-trigger note: this push-path filter is how we re-run builds, since
+# workflow_dispatch isn't permitted for this integration's token.
 on:
   workflow_dispatch:
   push:
