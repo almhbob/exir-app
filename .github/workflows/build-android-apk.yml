@@ -8,6 +8,9 @@ on:
     paths:
       - ".github/workflows/build-android-apk.yml"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -52,3 +55,13 @@ jobs:
           name: exir-app-debug-apk
           path: artifacts/mobile/android/app/build/outputs/apk/debug/*.apk
           retention-days: 14
+
+      - name: Publish APK as a release asset
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="apk-build-${{ github.run_number }}"
+          gh release create "$TAG" artifacts/mobile/android/app/build/outputs/apk/debug/*.apk \
+            --repo "${{ github.repository }}" \
+            --title "Exir debug APK (build #${{ github.run_number }})" \
+            --notes "Debug APK built from commit ${{ github.sha }}. For sideload testing only, not signed for release."

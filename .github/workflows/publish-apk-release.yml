@@ -1,0 +1,36 @@
+name: Publish APK as Release
+
+on:
+  push:
+    branches:
+      - claude/apk-review-testing-kjz3lc
+    paths:
+      - ".github/workflows/publish-apk-release.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download built APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: exir-app-debug-apk
+          run-id: 29146688434
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: apk
+
+      - name: Create release with APK asset
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="apk-build-29146688434"
+          gh release create "$TAG" apk/*.apk \
+            --repo "${{ github.repository }}" \
+            --title "Exir debug APK (build 29146688434)" \
+            --notes "Debug APK built from commit 9a3d691016f868254a386384807e1977ccf54f4c on claude/apk-review-testing-kjz3lc. For sideload testing only, not signed for release."
