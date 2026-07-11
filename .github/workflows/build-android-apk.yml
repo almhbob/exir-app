@@ -45,15 +45,15 @@ jobs:
         working-directory: artifacts/mobile
         run: npx expo prebuild --platform android --no-install
 
-      - name: Build debug APK
+      - name: Build release APK
         working-directory: artifacts/mobile/android
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleRelease --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: exir-app-debug-apk
-          path: artifacts/mobile/android/app/build/outputs/apk/debug/*.apk
+          name: exir-app-release-apk
+          path: artifacts/mobile/android/app/build/outputs/apk/release/*.apk
           retention-days: 14
 
       - name: Publish APK as a release asset
@@ -61,7 +61,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="apk-build-${{ github.run_number }}"
-          gh release create "$TAG" artifacts/mobile/android/app/build/outputs/apk/debug/*.apk \
+          gh release create "$TAG" artifacts/mobile/android/app/build/outputs/apk/release/*.apk \
             --repo "${{ github.repository }}" \
-            --title "Exir debug APK (build #${{ github.run_number }})" \
-            --notes "Debug APK built from commit ${{ github.sha }}. For sideload testing only, not signed for release."
+            --title "Exir APK (build #${{ github.run_number }})" \
+            --notes "Self-contained APK built from commit ${{ github.sha }}. Signed with the Android debug key (no Metro/dev server needed) — fine for sideload testing, not for Play Store submission."
