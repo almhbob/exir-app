@@ -15,6 +15,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useApp } from "@/context/AppContext";
 import { useColors } from "@/hooks/useColors";
 
 interface GlobalDoctor {
@@ -149,6 +150,7 @@ type FilterTab = "all" | "now" | "schedule";
 
 export default function OnlineConsultationScreen() {
   const colors = useColors();
+  const { addBooking } = useApp();
   const insets = useSafeAreaInsets();
   const [filterTab, setFilterTab] = useState<FilterTab>("all");
   const [specialty, setSpecialty] = useState("الكل");
@@ -175,7 +177,21 @@ export default function OnlineConsultationScreen() {
   }
 
   function confirmBooking() {
+    if (!selectedDoc) return;
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    addBooking({
+      id: `b${Date.now()}`,
+      doctorId: selectedDoc.id,
+      doctorName: selectedDoc.name,
+      specialty: selectedDoc.specialty,
+      date: "اليوم",
+      time: selectedDoc.nextSlot || "أقرب موعد متاح",
+      status: "pending",
+      address: "",
+      notes: "",
+      price: selectedDoc.price,
+      type: "online",
+    });
     setShowModal(false);
     Alert.alert(
       "تم الحجز ✓",

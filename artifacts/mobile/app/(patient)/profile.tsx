@@ -485,7 +485,11 @@ export default function PatientProfile() {
               style={styles.menuItem}
               onPress={() => {
                 Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                if ("route" in item && item.route) router.push(item.route as any);
+                if ("route" in item && item.route) {
+                  router.push(item.route as any);
+                } else {
+                  Alert.alert(item.label, "سيتم إضافة هذه الصفحة قريباً.");
+                }
               }}
             >
               <Feather name="chevron-left" size={18} color={colors.mutedForeground} />

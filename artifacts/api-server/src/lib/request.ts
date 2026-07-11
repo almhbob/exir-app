@@ -61,6 +61,14 @@ export function optionalInt(
   return numberValue;
 }
 
+export function requireIsoDate(value: unknown, fieldName: string): string {
+  const trimmed = requireString(value, fieldName, { min: 10, max: 80 });
+  if (Number.isNaN(Date.parse(trimmed))) {
+    throw new ApiError(400, `${fieldName} must be a valid date`);
+  }
+  return trimmed;
+}
+
 export function requireUserId(req: Request): string {
   const userId = req.header("x-user-id");
   if (!userId) {

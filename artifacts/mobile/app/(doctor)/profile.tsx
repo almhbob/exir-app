@@ -31,7 +31,7 @@ const MOCK_STATS = {
 export default function DoctorProfile() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const { userProfile, setUserProfile, setUserRole } = useApp();
+  const { userProfile, setUserProfile, logout } = useApp();
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(userProfile.name || "");
   const [phone, setPhone] = useState(userProfile.phone || "");
@@ -81,8 +81,8 @@ export default function DoctorProfile() {
         text: "خروج",
         style: "destructive",
         onPress: async () => {
-          await setUserRole(null);
-          router.replace("/onboarding");
+          await logout();
+          router.replace("/login");
         },
       },
     ]);
@@ -444,7 +444,10 @@ export default function DoctorProfile() {
             <Pressable
               key={item.label}
               style={styles.menuItem}
-              onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)}
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                Alert.alert(item.label, "سيتم إضافة هذه الصفحة قريباً.");
+              }}
             >
               <Feather name="chevron-left" size={18} color={colors.mutedForeground} />
               <Text style={styles.menuItemText}>{item.label}</Text>

@@ -4,6 +4,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import React, { useRef, useState } from "react";
 import {
+  Alert,
   Image,
   KeyboardAvoidingView,
   Platform,
@@ -305,9 +306,11 @@ export default function LoginScreen() {
                   autoFocus
                 />
               </View>
-              <Text style={styles.hint}>
-                رمز التحقق التجريبي: <Text style={styles.hintHighlight}>{MOCK_OTP}</Text>
-              </Text>
+              {__DEV__ && (
+                <Text style={styles.hint}>
+                  رمز التحقق التجريبي: <Text style={styles.hintHighlight}>{MOCK_OTP}</Text>
+                </Text>
+              )}
 
               {!!error && <Text style={styles.error}>{error}</Text>}
 
@@ -371,9 +374,11 @@ export default function LoginScreen() {
                 ))}
               </View>
 
-              <Text style={styles.otpHint}>
-                للتجربة: <Text style={styles.otpHintBold}>{MOCK_OTP}</Text>
-              </Text>
+              {__DEV__ && (
+                <Text style={styles.otpHint}>
+                  للتجربة: <Text style={styles.otpHintBold}>{MOCK_OTP}</Text>
+                </Text>
+              )}
 
               {!!error && <Text style={styles.error}>{error}</Text>}
 
@@ -388,6 +393,10 @@ export default function LoginScreen() {
                     style={styles.resendLink}
                     onPress={() => {
                       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                      setOtp(["", "", "", ""]);
+                      setError("");
+                      otpRefs[0].current?.focus();
+                      Alert.alert("تم الإرسال", "تم إرسال رمز تحقق جديد إلى رقمك.");
                     }}
                   >
                     أعد الإرسال

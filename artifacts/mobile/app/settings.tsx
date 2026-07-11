@@ -256,7 +256,10 @@ export default function SettingsScreen() {
               <Feather name="user" size={18} color={colors.primary} />
             </View>
           </Pressable>
-          <Pressable style={[styles.row, styles.rowLast]}>
+          <Pressable
+            style={[styles.row, styles.rowLast]}
+            onPress={() => Alert.alert("اللغة", "العربية هي اللغة الوحيدة المتاحة حالياً.")}
+          >
             <Text style={styles.rowValue}>العربية</Text>
             <Text style={styles.rowLabel}>اللغة</Text>
             <View style={[styles.rowIcon, { backgroundColor: "#F5F3FF" }]}>

@@ -5,6 +5,7 @@ import { requireActiveUser } from "../lib/current-user";
 import {
   optionalInt,
   optionalString,
+  requireIsoDate,
   requireString,
   requireUserId,
 } from "../lib/request";
@@ -28,7 +29,7 @@ router.post("/bookings", async (req, res) => {
       optionalString(req.body.providerProfileId, "providerProfileId", { max: 80 }),
       requireString(req.body.providerNameSnapshot, "providerNameSnapshot", { min: 2, max: 160 }),
       requireString(req.body.specialtySnapshot, "specialtySnapshot", { min: 2, max: 120 }),
-      requireString(req.body.scheduledFor, "scheduledFor", { min: 10, max: 80 }),
+      requireIsoDate(req.body.scheduledFor, "scheduledFor"),
       type,
       optionalString(req.body.address, "address", { max: 300 }),
       optionalString(req.body.notes, "notes", { max: 1000 }),

@@ -66,7 +66,7 @@ export default function DoctorDetailScreen() {
       date: "اليوم",
       time: selectedSlot,
       status: "pending",
-      address: userProfile.address || "الرياض",
+      address: userProfile.address || "الخرطوم",
       notes: "",
       price: doctor!.price,
       type: "home",
