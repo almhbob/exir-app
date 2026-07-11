@@ -306,11 +306,9 @@ export default function LoginScreen() {
                   autoFocus
                 />
               </View>
-              {__DEV__ && (
-                <Text style={styles.hint}>
-                  رمز التحقق التجريبي: <Text style={styles.hintHighlight}>{MOCK_OTP}</Text>
-                </Text>
-              )}
+              <Text style={styles.hint}>
+                رمز التحقق التجريبي: <Text style={styles.hintHighlight}>{MOCK_OTP}</Text>
+              </Text>
 
               {!!error && <Text style={styles.error}>{error}</Text>}
 
@@ -355,7 +353,7 @@ export default function LoginScreen() {
           ) : (
             <>
               <Text style={styles.otpTitle}>أدخل رمز التحقق</Text>
-              <Text style={styles.otpSub}>تحقق من رسائلك — الرمز صالح 10 دقائق</Text>
+              <Text style={styles.otpSub}>هذه نسخة تجريبية — لا يُرسل رمز حقيقي عبر الرسائل، استخدم الرمز الظاهر أدناه</Text>
 
               <View style={styles.otpRow}>
                 {otp.map((digit, i) => (
@@ -374,11 +372,9 @@ export default function LoginScreen() {
                 ))}
               </View>
 
-              {__DEV__ && (
-                <Text style={styles.otpHint}>
-                  للتجربة: <Text style={styles.otpHintBold}>{MOCK_OTP}</Text>
-                </Text>
-              )}
+              <Text style={styles.otpHint}>
+                للتجربة: <Text style={styles.otpHintBold}>{MOCK_OTP}</Text>
+              </Text>
 
               {!!error && <Text style={styles.error}>{error}</Text>}
 
